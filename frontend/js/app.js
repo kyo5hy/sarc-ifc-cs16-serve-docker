@@ -107,3 +107,21 @@ connectWS((msg) => {
     safeReload();
   }
 });
+
+// ---- Barra "agora" (visível em todas as telas) ----
+import { api as nowApi } from './api.js';
+const nowBar = document.getElementById('now-bar');
+const NOW_STATUS = { waiting: 'Aguardando início', preparing: 'Preparando', live: '● Ao vivo', processing: 'Processando', finished: 'Finalizado — liberar próximo' };
+async function updateNowBar() {
+  if (!nowBar) return;
+  try {
+    const { match: m } = await nowApi.currentMatch();
+    if (!m) { nowBar.innerHTML = '<span class="tb-label">Agora</span><span class="tb-match text-dim">Nenhum confronto ativo</span>'; return; }
+    nowBar.innerHTML = `<span class="tb-label">Agora</span><span class="tb-match">${m.label}: ${m.teamA?.name || '?'} x ${m.teamB?.name || '?'}</span>` +
+      `<span class="tb-score">${m.scoreA} x ${m.scoreB}</span><span class="pill ${m.status}">${NOW_STATUS[m.status] || m.status}</span>` +
+      (location.hash.startsWith('#/live') ? '' : '<a class="btn small primary" href="#/live">Abrir Ao Vivo ➜</a>');
+  } catch (e) { /* sem conexão: mantém a última barra */ }
+}
+window.addEventListener('hashchange', updateNowBar);
+setInterval(updateNowBar, 4000);
+updateNowBar();

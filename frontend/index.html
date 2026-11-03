@@ -14,23 +14,27 @@
         <div class="brand-sub">TOURNAMENT SERVER</div>
       </div>
       <nav class="nav" id="nav">
-        <a href="#/dashboard" data-route="dashboard"><span class="ic">◈</span> Dashboard</a>
-        <a href="#/tournament" data-route="tournament"><span class="ic">▲</span> Tournament</a>
-        <a href="#/matches" data-route="matches"><span class="ic">▣</span> Matches</a>
-        <a href="#/live" data-route="live"><span class="ic">●</span> Live Match</a>
-        <a href="#/bracket" data-route="bracket"><span class="ic">◫</span> Bracket View</a>
-        <a href="#/players" data-route="players"><span class="ic">☰</span> Players</a>
-        <a href="#/history" data-route="history"><span class="ic">⧗</span> History</a>
-        <a href="#/import" data-route="import"><span class="ic">⇪</span> Import JSON</a>
-        <a href="#/settings" data-route="settings"><span class="ic">⚙</span> Settings</a>
+        <div class="nav-group">Operação</div>
+        <a href="#/live" data-route="live" class="nav-live"><span class="ic">●</span> Ao Vivo</a>
+        <a href="#/matches" data-route="matches"><span class="ic">▣</span> Partidas</a>
+        <a href="#/bracket" data-route="bracket"><span class="ic">◫</span> Chaveamento</a>
+        <div class="nav-group">Preparação</div>
+        <a href="#/tournament" data-route="tournament"><span class="ic">▲</span> Equipes &amp; Sorteio</a>
+        <a href="#/import" data-route="import"><span class="ic">⇪</span> Importar JSON</a>
+        <div class="nav-group">Consulta</div>
+        <a href="#/dashboard" data-route="dashboard"><span class="ic">◈</span> Painel</a>
+        <a href="#/players" data-route="players"><span class="ic">☰</span> Jogadores</a>
+        <a href="#/history" data-route="history"><span class="ic">⧗</span> Histórico</a>
+        <a href="#/settings" data-route="settings"><span class="ic">⚙</span> Configurações</a>
       </nav>
       <div class="sidebar-footer">
         IFC Campus Brusque<br>
         Docker Tournament Server<br>
-        v1.0
+        v1.1
       </div>
     </aside>
     <main class="content">
+      <div class="topbar" id="now-bar"></div>
       <div id="toast-container" class="toast-container"></div>
       <div id="page-root"></div>
     </main>

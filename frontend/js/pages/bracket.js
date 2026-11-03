@@ -78,14 +78,17 @@ export async function renderBracket(root) {
     ]);
   }
 
+  let currentId = null;
+
   function matchCard(m) {
+    const isNext = m.id === currentId && m.status !== 'finished';
     const isFinished = m.status === 'finished';
     const winnerIsA = isFinished && m.winnerId === m.teamA?.id;
     const winnerIsB = isFinished && m.winnerId === m.teamB?.id;
     const statusLabel = { waiting: 'Aguardando', preparing: 'Preparando', live: '● Ao vivo', processing: 'Processando', finished: '✔ Finalizada' }[m.status];
-    return el('div', { class: `bracket-card ${m.status}` }, [
+    return el('div', { class: `bracket-card ${m.status} ${isNext ? 'is-current' : ''}` }, [
       el('div', { class: 'bracket-card-head' }, [
-        el('span', { class: 'bracket-card-label' }, m.label),
+        el('span', { class: 'bracket-card-label' }, [m.label, isNext && m.status === 'waiting' ? el('span', { class: 'next-tag' }, '  ▶ PRÓXIMA') : null]),
         el('span', { class: `bracket-card-status ${m.status}` }, statusLabel),
       ]),
       teamRow(m.teamA, m.scoreA, winnerIsA, isFinished),
@@ -107,11 +110,19 @@ export async function renderBracket(root) {
     }
     if (!guard.isCurrent(seq)) return; // uma chamada mais nova já assumiu
 
+    try { currentId = (await api.currentMatch()).match?.id || null; } catch (e) { currentId = null; }
+    if (!guard.isCurrent(seq)) return;
     wrap.innerHTML = '';
     if (!bracket) {
       wrap.appendChild(el('div', { class: 'empty-state' }, 'Chaveamento ainda não sorteado. Vá em Tournament e clique em "Sortear Chaveamento".'));
       return;
     }
+
+    wrap.appendChild(el('div', { class: 'bracket-legend' }, [
+      el('span', {}, [el('i', { style: 'background:var(--green)' }), 'Ao vivo']),
+      el('span', {}, [el('i', { style: 'background:var(--warn)' }), 'Próxima a jogar']),
+      el('span', {}, [el('i', { style: 'background:var(--blue)' }), 'Finalizada']),
+    ]));
 
     const byRound = {};
     for (const m of bracket.matches) {
